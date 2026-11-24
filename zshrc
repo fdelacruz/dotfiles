@@ -189,18 +189,6 @@ setopt HIST_SAVE_NO_DUPS
 # FNM - Fast and simple Node.js version manager, built in Rust
 eval "$(fnm env --use-on-cd --shell zsh)"
 
-# Watch a Python script and rerun it on changes
-pywatch() {
-    local file="$1"
-
-    if [[ -z "$file" ]]; then
-        echo "Usage: pywatch <filename.py>"
-        return 1
-    fi
-
-    ls "$file" | entr -r sh -c 'clear && python "$1"' _ "$file"
-}
-
 # Display Fastfetch once per interactive shell
 if [[ -o interactive ]] && [[ -z "$FASTFETCH_SHOWN" ]]; then
     export FASTFETCH_SHOWN=1
